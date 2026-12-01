@@ -13,3 +13,5 @@
 | 2026-12-01 | 4 Impl. planning | 1 | PASS | - | 40 tasks; deps resolve, no cycles, 30/30 coverage, test criteria present | - | SUCCEEDED |
 | 2026-12-01 | 4 Planner mechanical fixes | 1 | PASS | - | docs-sync stale git text + 2 counts corrected | - | SUCCEEDED |
 | 2026-12-01 | docs-sync (stage 4) | 1 | PASS | - | traceability plan column; semantic observations reported (result, not failure) | - | SUCCEEDED |
+| 2026-12-01 | 5 P0 T-01..T-05 | 1 | PASS | - | npm test ran (0 tests, exit 0); files exist; statuses Done; no secrets | - | SUCCEEDED |
+| 2026-12-01 | docs-sync (P0) | 1 | PASS | - | 8 traceability fixes; 0 unresolved | - | SUCCEEDED |
