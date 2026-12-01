@@ -22,3 +22,5 @@
 | 2026-12-01 | docs-sync (P2) | 1 | PASS | - | traceability updated; 4 semantic observations reported | - | SUCCEEDED |
 | 2026-12-01 | 5 P3 T-28..T-40 | 1 | PASS | - | npm test 185/185 pass; all 40 task statuses Done; manual checks Not run | - | SUCCEEDED |
 | 2026-12-01 | docs-sync (P3) | 1 | PASS | - | 4 fixes; 6 semantic conflicts reported, not failures | - | SUCCEEDED |
+| 2026-12-01 | 5 P3 T-28..T-40 | 1 | PASS | - | npm test 185/185 pass, 0 skipped; 30s suite check passes; manual checks not run | - | SUCCEEDED |
+| 2026-12-01 | docs-sync (P3) | 1 | PASS | - | Traceability, README, CHANGELOG synced; 6 semantic conflicts reported | - | SUCCEEDED |

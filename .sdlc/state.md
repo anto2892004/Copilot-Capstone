@@ -43,6 +43,8 @@ Current stage: 6 Code review   Status: IN_PROGRESS
 | docs-sync (P2) | 1 | SUCCEEDED | 4 semantic items reported, not failures |
 | 5 P3: T-28..T-40 | 1 each | SUCCEEDED | - |
 | docs-sync (P3) | 1 | SUCCEEDED | 6 semantic conflicts reported, not failures |
+| 5 P3: T-28..T-40 | 1 each | SUCCEEDED | - |
+| docs-sync (P3) | 1 | SUCCEEDED | 6 semantic conflicts reported, not failures |
 
 Review loops used at Stage 3: 1 architect revision + 1 re-review (max 2 rounds reached; remaining items escalated to human at G3).
 
@@ -59,6 +61,7 @@ Review loops used at Stage 3: 1 architect revision + 1 re-review (max 2 rounds r
 - [5-P0] G5(P0) -> Approve.
 - [5-P1] G5(P1) -> Approve.
 - [5-P2] G5(P2) -> Approve; architecture deviations accepted for now; docs alignment remains pending.
+- [5-P3] G5(P3) -> Approve. Manual browser/device checks remain Not run.
 - [5-P3] G5(P3) -> Approve; manual checklist items remain Not run; 6 semantic documentation conflicts carried to Stage 6.
 
 ## Assumptions accepted
