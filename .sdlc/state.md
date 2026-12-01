@@ -1,7 +1,7 @@
 # SDLC State
 Story: Calculate Total Bill (user-story/user-story.txt)
 Slug: calculate-total-bill   Branch: feature/calculate-total-bill
-Current stage: 5 Implementation (group P3)   Status: IN_PROGRESS
+Current stage: 6 Code review   Status: IN_PROGRESS
 
 ## Stages
 | Stage | Status | Approved at | Commit |
@@ -11,7 +11,8 @@ Current stage: 5 Implementation (group P3)   Status: IN_PROGRESS
 | 2 Architecture | APPROVED (v1 at G2; v2.1 approved at G3) | 2026-12-01 | see git log |
 | 3 Design review | APPROVED | 2026-12-01 | see git log |
 | 4 Impl. planning | APPROVED | 2026-12-01 | see git log |
-| 5 Implementation | IN_PROGRESS (P0, P1, P2 approved; P3 in progress) | P0-P2: 2026-12-01 | P0-P2: see git log |
+| 5 Implementation | APPROVED (P0-P3) | 2026-12-01 | see git log |
+| 6 Code review | IN_PROGRESS | - | - |
 | 6 Code review | NOT_STARTED | - | - |
 | 7 Verify | NOT_STARTED | - | - |
 | 8 Pull request | NOT_STARTED | - | - |
@@ -40,6 +41,8 @@ Current stage: 5 Implementation (group P3)   Status: IN_PROGRESS
 | docs-sync (P1) | 1 | SUCCEEDED | - |
 | 5 P2: T-13..T-27 | 1 each | SUCCEEDED | - |
 | docs-sync (P2) | 1 | SUCCEEDED | 4 semantic items reported, not failures |
+| 5 P3: T-28..T-40 | 1 each | SUCCEEDED | - |
+| docs-sync (P3) | 1 | SUCCEEDED | 6 semantic conflicts reported, not failures |
 
 Review loops used at Stage 3: 1 architect revision + 1 re-review (max 2 rounds reached; remaining items escalated to human at G3).
 
@@ -56,6 +59,7 @@ Review loops used at Stage 3: 1 architect revision + 1 re-review (max 2 rounds r
 - [5-P0] G5(P0) -> Approve.
 - [5-P1] G5(P1) -> Approve.
 - [5-P2] G5(P2) -> Approve; architecture deviations accepted for now; docs alignment remains pending.
+- [5-P3] G5(P3) -> Approve; manual checklist items remain Not run; 6 semantic documentation conflicts carried to Stage 6.
 
 ## Assumptions accepted
 - Story source is user-story/user-story.txt (the only candidate).
