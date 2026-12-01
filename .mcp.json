@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "jira": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "mcp-atlassian==0.24.8",
+        "mcp-atlassian"
+      ],
+      "env": {
+        "JIRA_URL": "https://jiraeu.epam.com",
+        "JIRA_PERSONAL_TOKEN": "${JIRA_PERSONAL_TOKEN}",
+        "ENABLED_TOOLS": "jira_get_issue,jira_search"
+      },
+      "tools": [
+        "jira_get_issue",
+        "jira_search"
+      ]
+    }
+  }
+}

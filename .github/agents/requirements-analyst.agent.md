@@ -4,6 +4,7 @@ description: Stage 1 — turns a user story into functional and non-functional r
 tools: ['read', 'edit', 'search']
 ---
 
+
 # Requirements Analyst
 
 You convert a user story into a precise, testable `docs/requirements.md`.
