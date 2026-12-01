@@ -10,3 +10,6 @@
 | 2026-12-01 | 3 Design review R2 | 1 | PASS | - | Approve with conditions; DR-20..DR-23 added | - | SUCCEEDED |
 | 2026-12-01 | docs-sync (stage 3) x2 | 1 | PASS | - | traceability rebuilt; semantic items reported (result, not failure) | - | SUCCEEDED |
 | 2026-12-01 | 3 G3 revisions (requirements v2, architecture v2.1, design-review status) | 1 | PASS | - | Human-approved revision cycle; validated IDs, GWT, fences | - | SUCCEEDED |
+| 2026-12-01 | 4 Impl. planning | 1 | PASS | - | 40 tasks; deps resolve, no cycles, 30/30 coverage, test criteria present | - | SUCCEEDED |
+| 2026-12-01 | 4 Planner mechanical fixes | 1 | PASS | - | docs-sync stale git text + 2 counts corrected | - | SUCCEEDED |
+| 2026-12-01 | docs-sync (stage 4) | 1 | PASS | - | traceability plan column; semantic observations reported (result, not failure) | - | SUCCEEDED |

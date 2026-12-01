@@ -1,8 +1,8 @@
 # Traceability Matrix — Calculate Total Bill
 
-Rebuilt by docs-sync from the current artifacts. Last rebuilt after: Stage 3 Design review, second pass after human gate G3 (`docs/design-review.md`, Version 2, Rounds 1 and 2). Architecture basis: `docs/architecture.md` **Version 2.1, Approved** (based on requirements v2; G3 decisions applied). Requirements basis: `docs/requirements.md` **Version 2, Approved** (NFR-11, NFR-2, NFR-13 reworded; A-17, A-18, O-7 and Clarification Log rows 7 to 10 added; no ID renumbered).
-Artifacts present: `user-story/user-story.txt`, `docs/requirements.md`, `docs/architecture.md`, `docs/design-review.md`. Not yet produced: `docs/impl-plan.md`, code, tests.
-The Architecture component column is taken from `docs/architecture.md` section 12 (component names as in section 4). `StaticServer` = `scripts/static-handler.mjs` + `scripts/serve.mjs` (local tooling, not part of the page); `App` = `src/app.js` exporting `createApp(doc)`; `Test suite` = `tests/`. `Not Found` means the downstream artifact does not exist yet.
+Rebuilt by docs-sync from the current artifacts. Last rebuilt after: Stage 4 Implementation planning (`docs/impl-plan.md`, Version 1, Draft, 40 tasks T-01 to T-40, all `Todo`). Design review basis: `docs/design-review.md` Version 2.1 (Rounds 1 and 2, G3 closure). Architecture basis: `docs/architecture.md` **Version 2.1, Approved** (based on requirements v2; G3 decisions applied). Requirements basis: `docs/requirements.md` **Version 2, Approved** (NFR-11, NFR-2, NFR-13 reworded; A-17, A-18, O-7 and Clarification Log rows 7 to 10 added; no ID renumbered).
+Artifacts present: `user-story/user-story.txt`, `docs/requirements.md`, `docs/architecture.md`, `docs/design-review.md`, `docs/impl-plan.md`. Not yet produced: code, tests, `README.md`, `CHANGELOG.md` (stubs are planned in T-03, final text in T-36 and T-37), `docs/manual-checklist.md` (T-35). No `.env.example` is planned: no environment variable is read (architecture section 6.4, T-04).
+The Architecture component column is taken from `docs/architecture.md` section 12 (component names as in section 4). The Plan task(s) column is taken from `docs/impl-plan.md` section 7 (identical to the `Covers` column of the section 1 task table; checked). `StaticServer` = `scripts/static-handler.mjs` + `scripts/serve.mjs` (local tooling, not part of the page); `App` = `src/app.js` exporting `createApp(doc)`; `Test suite` = `tests/`. `Not Found` means the downstream artifact does not exist yet (code and tests). Plan task IDs `T-nn` (two digits) are not the architecture technology choices `T-1` to `T-11`.
 
 ## 1. Source story to requirements
 
@@ -36,43 +36,44 @@ The Architecture component column is taken from `docs/architecture.md` section 1
 
 | Requirement ID | Origin | Architecture component | Plan task(s) | Code file(s) | Test(s) | Status |
 |----------------|--------|------------------------|--------------|--------------|---------|--------|
-| FR-1 | S-FR 1 | `index.html`, `styles.css` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started |
-| FR-2 | S-FR 2 | `index.html` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started |
-| FR-3 | S-FR 3 | `index.html`, `App`, `BillController` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started |
-| FR-4 | S-FR 4, AC-1 | `BillController`, `InputValidator`, `BillCalculator`, `MoneyFormatter`, `BillRenderer` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started |
-| FR-5 | S-FR 5, AC-2 | `InputValidator`, `ValidationMessages` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started |
-| FR-6 | S-FR 6, AC-3 | `InputValidator`, `ValidationMessages` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started |
-| FR-7 | S-FR 7, AC-4 | `InputValidator`, `ValidationMessages` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started; known limitation accepted at G3: RK-8 / DR-17 / A-18 (a) (comma keypad, M-3 text unchanged) |
-| FR-8 | S-FR 8, AC-4, AC-5 | `InputValidator`, `ValidationMessages` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started |
-| FR-9 | S-FR 9 | `BillCalculator`, `InputValidator` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started |
-| FR-10 | S-FR 10 | `BillController`, `BillRenderer`, `index.html` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started |
-| FR-11 | S-FR 11, AC-2 to AC-5 | `ValidationMessages`, `BillRenderer`, `BillController` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started; see A-18 (accepted limitations (a) and (b)) |
-| FR-12 | Derived, AC-2 to AC-5 | `BillRenderer`, `BillController` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started |
-| FR-13 | Derived | `BillRenderer` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started |
-| FR-14 | Derived, S-FR 10 | `MoneyFormatter`, `BillRenderer` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started |
-| FR-15 | Derived, AC-6 | `BillController`, `BillRenderer` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started |
-| FR-16 | Derived, AC-6 | `BillController` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started |
-| FR-17 | Derived | `index.html`, `App`, `BillRenderer` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started |
-| NFR-1 | S-NFR 1 | `index.html`, `styles.css` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started |
-| NFR-2 | S-NFR 2 | `BillController`, `InputValidator`, `BillCalculator`, `MoneyFormatter`, Test suite | Not Found | Not Found | Not Found | Designed; plan, code, tests not started; partly automated (architecture section 9.2; requirements v2: median of 20 runs in Node, browser paint is manual); wording reworded in requirements v2 (DR-2); DR-22 carried to the plan |
-| NFR-3 | S-NFR 3 | `ValidationMessages`, `BillRenderer`, `index.html` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started; known limitation accepted at G3: RK-5 / DR-19 / A-18 (b) (live-region announcement) |
-| NFR-4 | S-NFR 4 | `styles.css`, `index.html` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started; partly automated (architecture section 9.2) |
-| NFR-5 | S-NFR 5 | `MoneyFormatter`, `BillRenderer`, `styles.css` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started; partly automated (architecture section 9.2, manual row optional) |
-| NFR-6 | S-NFR 6 | `InputValidator`, `BillController`, `App` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started |
-| NFR-7 | Derived | `BillRenderer`, `index.html`, `App` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started |
-| NFR-8 | Derived | `index.html`, Test suite | Not Found | Not Found | Not Found | Designed; plan, code, tests not started; partly automated (architecture section 9.2) |
-| NFR-9 | Derived | `InputValidator`, `BillController`, `App` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started |
-| NFR-10 | Derived | `BillController`, `BillCalculator`, `MoneyFormatter` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started |
-| NFR-11 | Derived | `index.html`, `App`, `StaticServer` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started; partly automated (architecture section 9.2); wording applied in requirements v2 (DR-1 option A, RK-1 resolved); mobile/WebKit approach decided at G3 (DR-7, A-17, O-7, RK-9); DR-20 and DR-23 carried to the plan |
-| NFR-12 | Derived | `InputValidator`, `BillCalculator`, `MoneyFormatter`, `BillController`, `BillRenderer`, Test suite | Not Found | Not Found | Not Found | Designed; plan, code, tests not started; 30-second full-suite check carried to the plan (architecture section 11); DR-21 carried to the plan |
-| NFR-13 | Derived | `index.html`, `styles.css` | Not Found | Not Found | Not Found | Designed; plan, code, tests not started; partly automated (architecture section 9.2); wording reworded in requirements v2 (DR-2, DR-22) |
+| FR-1 | S-FR 1 | `index.html`, `styles.css` | T-18, T-28 | Not Found | Not Found | Planned; code, tests not started |
+| FR-2 | S-FR 2 | `index.html` | T-18, T-28 | Not Found | Not Found | Planned; code, tests not started |
+| FR-3 | S-FR 3 | `index.html`, `App`, `BillController` | T-16, T-18, T-20, T-28 | Not Found | Not Found | Planned; code, tests not started |
+| FR-4 | S-FR 4, AC-1 | `BillController`, `InputValidator`, `BillCalculator`, `MoneyFormatter`, `BillRenderer` | T-16, T-17, T-26 | Not Found | Not Found | Planned; code, tests not started |
+| FR-5 | S-FR 5, AC-2 | `InputValidator`, `ValidationMessages` | T-08, T-10, T-26 | Not Found | Not Found | Planned; code, tests not started |
+| FR-6 | S-FR 6, AC-3 | `InputValidator`, `ValidationMessages` | T-09, T-10, T-26 | Not Found | Not Found | Planned; code, tests not started |
+| FR-7 | S-FR 7, AC-4 | `InputValidator`, `ValidationMessages` | T-08, T-10, T-26, T-36 | Not Found | Not Found | Planned; code, tests not started; known limitation accepted at G3: RK-8 / DR-17 / A-18 (a) (comma keypad, M-3 text unchanged); disclosed in README by T-36 |
+| FR-8 | S-FR 8, AC-4, AC-5 | `InputValidator`, `ValidationMessages` | T-09, T-10, T-26 | Not Found | Not Found | Planned; code, tests not started |
+| FR-9 | S-FR 9 | `BillCalculator`, `InputValidator` | T-08, T-11, T-26 | Not Found | Not Found | Planned; code, tests not started |
+| FR-10 | S-FR 10 | `BillController`, `BillRenderer`, `index.html` | T-15, T-16, T-18, T-27 | Not Found | Not Found | Planned; code, tests not started |
+| FR-11 | S-FR 11, AC-2 to AC-5 | `ValidationMessages`, `BillRenderer`, `BillController` | T-06, T-12, T-14, T-16, T-26, T-27, T-36 | Not Found | Not Found | Planned; code, tests not started; see A-18 (accepted limitations (a) and (b)) |
+| FR-12 | Derived, AC-2 to AC-5 | `BillRenderer`, `BillController` | T-14, T-27 | Not Found | Not Found | Planned; code, tests not started |
+| FR-13 | Derived | `BillRenderer` | T-14, T-27 | Not Found | Not Found | Planned; code, tests not started |
+| FR-14 | Derived, S-FR 10 | `MoneyFormatter`, `BillRenderer` | T-07, T-14, T-26 | Not Found | Not Found | Planned; code, tests not started |
+| FR-15 | Derived, AC-6 | `BillController`, `BillRenderer` | T-15, T-17, T-27 | Not Found | Not Found | Planned; code, tests not started |
+| FR-16 | Derived, AC-6 | `BillController` | T-16, T-17, T-26, T-27 | Not Found | Not Found | Planned; code, tests not started |
+| FR-17 | Derived | `index.html`, `App`, `BillRenderer` | T-14, T-15, T-18, T-20, T-27 | Not Found | Not Found | Planned; code, tests not started |
+| NFR-1 | S-NFR 1 | `index.html`, `styles.css` | T-18, T-19, T-28 | Not Found | Not Found | Planned; code, tests not started |
+| NFR-2 | S-NFR 2 | `BillController`, `InputValidator`, `BillCalculator`, `MoneyFormatter`, Test suite | T-10, T-33, T-35, T-36 | Not Found | Not Found | Planned; code, tests not started; partly automated (architecture section 9.2; requirements v2: median of 20 runs in Node, browser paint is manual); wording reworded in requirements v2 (DR-2); DR-22 planned in T-33 (test and title), T-35 and T-36 (wording); browser spot check planned in T-35 (see 4.4) |
+| NFR-3 | S-NFR 3 | `ValidationMessages`, `BillRenderer`, `index.html` | T-06, T-12, T-14, T-18, T-35, T-36 | Not Found | Not Found | Planned; code, tests not started; known limitation accepted at G3: RK-5 / DR-19 / A-18 (b) (live-region announcement); screen-reader spot check in T-35, disclosure in T-36 |
+| NFR-4 | S-NFR 4 | `styles.css`, `index.html` | T-19, T-30, T-35 | Not Found | Not Found | Planned; code, tests not started; partly automated (architecture section 9.2) |
+| NFR-5 | S-NFR 5 | `MoneyFormatter`, `BillRenderer`, `styles.css` | T-07, T-14, T-19, T-35 | Not Found | Not Found | Planned; code, tests not started; partly automated (architecture section 9.2, manual row optional) |
+| NFR-6 | S-NFR 6 | `InputValidator`, `BillController`, `App` | T-05, T-10, T-20, T-32, T-35 | Not Found | Not Found | Planned; code, tests not started |
+| NFR-7 | Derived | `BillRenderer`, `index.html`, `App` | T-13, T-14, T-15, T-18, T-20, T-29 | Not Found | Not Found | Planned; code, tests not started |
+| NFR-8 | Derived | `index.html`, Test suite | T-04, T-18, T-29, T-34, T-35, T-36, T-37 | Not Found | Not Found | Planned; code, tests not started; partly automated (architecture section 9.2) |
+| NFR-9 | Derived | `InputValidator`, `BillController`, `App` | T-08, T-09, T-10, T-16, T-17, T-20, T-29 | Not Found | Not Found | Planned; code, tests not started |
+| NFR-10 | Derived | `BillController`, `BillCalculator`, `MoneyFormatter` | T-07, T-11, T-32 | Not Found | Not Found | Planned; code, tests not started |
+| NFR-11 | Derived | `index.html`, `App`, `StaticServer` | T-01, T-18, T-21, T-22, T-23, T-24, T-25, T-31, T-35, T-36, T-37, T-38 | Not Found | Not Found | Planned; code, tests not started; partly automated (architecture section 9.2); wording applied in requirements v2 (DR-1 option A, RK-1 resolved); mobile/WebKit approach decided at G3 (DR-7, A-17, O-7, RK-9), checklist item in T-35; DR-20 planned in T-24 and T-25, DR-23 in T-23 and T-25; static source scan planned in T-31 (see 4.4) |
+| NFR-12 | Derived | `InputValidator`, `BillCalculator`, `MoneyFormatter`, `BillController`, `BillRenderer`, Test suite | T-01, T-02, T-03, T-05, T-07, T-08, T-09, T-10, T-11, T-13, T-16, T-17, T-38, T-39, T-40 | Not Found | Not Found | Planned; code, tests not started; 30-second full-suite check planned in T-40 (architecture section 11); DR-21 planned in T-03, T-38, T-39 (and final docs T-36, T-37) |
+| NFR-13 | Derived | `index.html`, `styles.css` | T-18, T-19, T-28, T-30, T-35 | Not Found | Not Found | Planned; code, tests not started; partly automated (architecture section 9.2); wording reworded in requirements v2 (DR-2); keyboard-trap static check (nit c) in T-28 |
 
 ## 3. Summary
 
 - Functional requirements: 17 (11 from the story, 6 derived). All listed above.
 - Non-functional requirements: 13 (6 from the story, 7 derived). All listed above.
-- Downstream coverage: architecture 30/30, plan 0/30, code 0/30, tests 0/30.
-- Design review (`docs/design-review.md`, 23 findings DR-1 to DR-23): resolved in architecture v2: DR-2 to DR-6, DR-8 to DR-16, DR-18 (15); decided by the human at G3: DR-1 (option A, applied in requirements v2), DR-7 (accepted), DR-17 (accepted risk), DR-19 (accepted risk) (4); carried to the implementation plan: DR-20, DR-21, DR-22, DR-23 (4). Open at G3: 0.
+- Downstream coverage: architecture 30/30, plan 30/30, code 0/30, tests 0/30.
+- Plan (`docs/impl-plan.md`): 40 tasks (P0 5, P1 7, P2 15, P3 13); status Todo 40, Done 0; Blocked 0; 81 dependency edges; critical path 14 tasks. Carried items DR-20 to DR-23, the NFR-12 30-second check and nits a to e each have a task (section 4.3).
+- Design review (`docs/design-review.md`, 23 findings DR-1 to DR-23): resolved in architecture v2: DR-2 to DR-6, DR-8 to DR-16, DR-18 (15); decided by the human at G3: DR-1 (option A, applied in requirements v2), DR-7 (accepted), DR-17 (accepted risk), DR-19 (accepted risk) (4); carried to the implementation plan: DR-20, DR-21, DR-22, DR-23 (4), now planned (section 4.3). Open at G3: 0.
 
 ## 4. Drift status (semantic items, reported not fixed)
 
@@ -97,16 +98,26 @@ The Architecture component column is taken from `docs/architecture.md` section 1
 
 ### 4.3 Carried to the implementation plan (architecture section 11, "Carried to implementation plan")
 
-| # | Items | Summary | Owner |
-|---|-------|---------|-------|
-| DR-20 | NFR-11 (`StaticServer`), architecture sections 4, 8, 9.1, 10 | Loopback-only bind cannot be tested as designed; source of `rootDir` unspecified. Proposed: `LISTEN_HOST` and `startServer({ port, rootDir })` in `static-handler.mjs`, `rootDir` from `import.meta.url`, plus a test. | Implementation plan |
-| DR-21 | NFR-12, architecture sections 9.1 and 10 | `nfr-static-checks.test.js` needs `README.md` and `CHANGELOG.md` to exist; sequencing and a hard-coded test-file list are not stated. | Implementation plan |
-| DR-22 | NFR-2, architecture sections 9.1, 9.2, 11 | Median of 20 runs: requirements v2 NFR-2 now says it; the architecture section 11 proposed wording is not updated. | Implementation plan |
-| DR-23 | NFR-11 (`StaticServer`), architecture sections 4, 7, 9.1 | `parsePort` rules and CLI error behaviour not fully specified. | Implementation plan |
-| NFR-12 check | NFR-12 | Full suite (`npm test`) must complete within 30 seconds; no test or plan task asserts it yet. | Implementation plan |
+All carried items are now planned. State: **Planned** (tasks exist, all `Todo`; no code or tests yet).
+
+| # | Items | Summary | Plan task(s) (`docs/impl-plan.md`, "Carried items and notes") | State |
+|---|-------|---------|--------------------------------------------------------------|-------|
+| DR-20 | NFR-11 (`StaticServer`), architecture sections 4, 8, 9.1, 10 | Loopback-only bind testable: `LISTEN_HOST` and `startServer({ port, rootDir })` in `static-handler.mjs`, `rootDir` from `import.meta.url`, a test that fails if the host changes. | T-24 (code and test), T-25 (CLI uses it) | Planned |
+| DR-21 | NFR-12, architecture sections 9.1 and 10 | Docs checks must not turn `npm test` red; hard-coded expected test-file list. | T-03 (stubs), T-36 and T-37 (final docs), T-38 (docs assertions), T-39 (hard-coded list) | Planned |
+| DR-22 | NFR-2, architecture sections 9.1, 9.2, 11 | Median of 20 runs, one 100 ms threshold, logic path only. | T-33 (test and title), T-35 and T-36 (wording) | Planned |
+| DR-23 | NFR-11 (`StaticServer`), architecture sections 4, 7, 9.1 | Strict `parsePort`, CLI error behaviour, missing `src`. | T-23, T-25, T-24 (missing `src`) | Planned |
+| NFR-12 check | NFR-12 | Full suite (`npm test`) completes within 30 seconds, no network. | T-40 | Planned |
+| Nit (a) | NFR-11 | Static source scan not in architecture section 9.1. | T-31 | Planned |
+| Nit (b) | NFR-2 | Browser spot check: optional in architecture, required wording in requirements v2. | T-35 | Planned |
+| Nit (c) | NFR-13 | Keyboard-trap wording: `type="button"`, no positive `tabindex`, no trap. | T-28 | Planned |
+| Nit (d) | NFR-11 | `static-server.test.js` tests `scripts/static-handler.mjs`. | T-21 to T-25 | Planned |
+| Nit (e) | NFR-3, FR-7, NFR-11 | A-17, A-18, DR-17, DR-19 disclosed in README and verification report; manual checklist documented, not automated. | T-35, T-36 | Planned |
 
 ### 4.4 Remaining semantic observations (reported to owners, see the DOCS-SYNC REPORT)
 
-- `docs/design-review.md` status text still says "pending/Open — human decision at G3" for DR-1, DR-7, DR-17, DR-19 and AD-7, AD-8, AD-15 (owner: design-reviewer).
-- NFR-11 "static source scan" is not listed as a check in architecture section 9.1 (owner: architect / implementation plan).
-- NFR-2 manual spot check is "optional" in architecture section 9.2, but "confirmed by a manual spot check" in requirements v2 (owner: architect / requirements analyst).
+- Resolved since the previous rebuild: `docs/design-review.md` is now Version 2.1 and its Status cells and AD-7, AD-8, AD-15 read "decided at G3"; the remaining word "pending" appears only inside quoted historical evidence (lines 88, 98, 100).
+- NFR-11 "static source scan": the plan adds it in T-31 (plan decision 6); architecture section 9.1 and section 9.2 still do not list it (owner: architect, accept or update).
+- NFR-2 manual spot check: the plan makes it a checklist item in T-35 (requirements v2 wins, plan decision 5); architecture section 9.2 still says "optional" (owner: architect).
+- `StaticServer` split: the plan puts `startServer`, `LISTEN_HOST` and `DEFAULT_PORT` in `scripts/static-handler.mjs` and keeps `scripts/serve.mjs` free of `listen(` (T-21, T-24, T-25, DR-20); architecture section 4 and section 10 still say `serve.mjs` "builds the allow-list, creates the server, listens on `127.0.0.1`" and list only three exports for the handler (owner: architect).
+- Plan files not in architecture section 10: `.gitattributes` (T-02), `docs/manual-checklist.md` (T-35). Plan test additions not in architecture section 9.1: NFR-11 static scan, requirement-ID guard (T-39), no-network scan (T-40).
+- Stale statements in `docs/impl-plan.md` (owner: implementation-planner): "The workspace is not a git repository yet" (conventions, line 10) and RK-P1 (section 6); git was initialised at Stage 0 (branch `feature/calculate-total-bill`). RK-P4 says "Six tasks" but lists seven (T-28 to T-31, T-38, T-39, T-40).
