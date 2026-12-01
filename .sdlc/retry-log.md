@@ -17,3 +17,6 @@
 | 2026-12-01 | docs-sync (P0) | 1 | PASS | - | 8 traceability fixes; 0 unresolved | - | SUCCEEDED |
 | 2026-12-01 | 5 P1 T-06..T-12 | 1 | PASS | - | npm test 69/69 pass; orchestrator re-ran suite and scanned src | - | SUCCEEDED |
 | 2026-12-01 | docs-sync (P1) | 1 | PASS | - | 4 fixes; 0 unresolved | - | SUCCEEDED |
+| 2026-12-01 | 5 P2 T-13..T-20 (Batch A) | 1 | PASS | - | npm test 112/112 pass; page and DOM scans passed | - | SUCCEEDED |
+| 2026-12-01 | 5 P2 T-21..T-27 (Batch B) | 1 | PASS | - | npm test 162/162 pass; server verified; scenarios pass | - | SUCCEEDED |
+| 2026-12-01 | docs-sync (P2) | 1 | PASS | - | traceability updated; 4 semantic observations reported | - | SUCCEEDED |

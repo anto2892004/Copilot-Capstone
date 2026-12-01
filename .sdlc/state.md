@@ -1,7 +1,7 @@
 # SDLC State
 Story: Calculate Total Bill (user-story/user-story.txt)
 Slug: calculate-total-bill   Branch: feature/calculate-total-bill
-Current stage: 5 Implementation (group P2)   Status: IN_PROGRESS
+Current stage: 5 Implementation (group P3)   Status: IN_PROGRESS
 
 ## Stages
 | Stage | Status | Approved at | Commit |
@@ -11,7 +11,7 @@ Current stage: 5 Implementation (group P2)   Status: IN_PROGRESS
 | 2 Architecture | APPROVED (v1 at G2; v2.1 approved at G3) | 2026-12-01 | see git log |
 | 3 Design review | APPROVED | 2026-12-01 | see git log |
 | 4 Impl. planning | APPROVED | 2026-12-01 | see git log |
-| 5 Implementation | IN_PROGRESS (P0, P1 approved; P2 in progress) | P0, P1: 2026-12-01 | P0, P1: see git log |
+| 5 Implementation | IN_PROGRESS (P0, P1, P2 approved; P3 in progress) | P0-P2: 2026-12-01 | P0-P2: see git log |
 | 6 Code review | NOT_STARTED | - | - |
 | 7 Verify | NOT_STARTED | - | - |
 | 8 Pull request | NOT_STARTED | - | - |
@@ -38,6 +38,8 @@ Current stage: 5 Implementation (group P2)   Status: IN_PROGRESS
 | docs-sync (P0) | 1 | SUCCEEDED | - |
 | 5 P1: T-06..T-12 | 1 each | SUCCEEDED | - |
 | docs-sync (P1) | 1 | SUCCEEDED | - |
+| 5 P2: T-13..T-27 | 1 each | SUCCEEDED | - |
+| docs-sync (P2) | 1 | SUCCEEDED | 4 semantic items reported, not failures |
 
 Review loops used at Stage 3: 1 architect revision + 1 re-review (max 2 rounds reached; remaining items escalated to human at G3).
 
@@ -53,6 +55,7 @@ Review loops used at Stage 3: 1 architect revision + 1 re-review (max 2 rounds r
 - [4] G4 -> Approve as is (the optional "align architecture to v2.2 first" was not chosen). Plan-vs-architecture drift carried to Stage 5: implementer must follow impl-plan where it follows DR-20/requirements v2 (StaticServer split: LISTEN_HOST/startServer/DEFAULT_PORT in scripts/static-handler.mjs; .gitattributes; docs/manual-checklist.md; extra tests T-39/T-40/NFR-11 scan; NFR-2 browser spot check required per requirements v2) and report each as a deviation from architecture v2.1 §4/§10/§9. Seven planner defaults in plan §3 accepted.
 - [5-P0] G5(P0) -> Approve.
 - [5-P1] G5(P1) -> Approve.
+- [5-P2] G5(P2) -> Approve; architecture deviations accepted for now; docs alignment remains pending.
 
 ## Assumptions accepted
 - Story source is user-story/user-story.txt (the only candidate).
