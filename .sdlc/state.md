@@ -1,7 +1,7 @@
 # SDLC State
 Story: Calculate Total Bill (user-story/user-story.txt)
 Slug: calculate-total-bill   Branch: feature/calculate-total-bill
-Current stage: 5 Implementation (group P1)   Status: IN_PROGRESS
+Current stage: 5 Implementation (group P2)   Status: IN_PROGRESS
 
 ## Stages
 | Stage | Status | Approved at | Commit |
@@ -11,7 +11,7 @@ Current stage: 5 Implementation (group P1)   Status: IN_PROGRESS
 | 2 Architecture | APPROVED (v1 at G2; v2.1 approved at G3) | 2026-12-01 | see git log |
 | 3 Design review | APPROVED | 2026-12-01 | see git log |
 | 4 Impl. planning | APPROVED | 2026-12-01 | see git log |
-| 5 Implementation | IN_PROGRESS (P0 approved; P1 in progress) | P0: 2026-12-01 | P0: see git log |
+| 5 Implementation | IN_PROGRESS (P0, P1 approved; P2 in progress) | P0, P1: 2026-12-01 | P0, P1: see git log |
 | 6 Code review | NOT_STARTED | - | - |
 | 7 Verify | NOT_STARTED | - | - |
 | 8 Pull request | NOT_STARTED | - | - |
@@ -36,6 +36,8 @@ Current stage: 5 Implementation (group P1)   Status: IN_PROGRESS
 | docs-sync (stage 4) | 1 | SUCCEEDED | semantic observations reported, not failures |
 | 5 P0: T-01..T-05 | 1 each | SUCCEEDED | - |
 | docs-sync (P0) | 1 | SUCCEEDED | - |
+| 5 P1: T-06..T-12 | 1 each | SUCCEEDED | - |
+| docs-sync (P1) | 1 | SUCCEEDED | - |
 
 Review loops used at Stage 3: 1 architect revision + 1 re-review (max 2 rounds reached; remaining items escalated to human at G3).
 
@@ -50,6 +52,7 @@ Review loops used at Stage 3: 1 architect revision + 1 re-review (max 2 rounds r
 - [3] G3 -> bare "Approve" (no explicit answers); orchestrator interpreted it as accepting the recommended answers: DR-1 option A (reword NFR-11; requirements v2), DR-7 accepted (mobile/WebKit via reachable static host or device emulation; "not verified on a physical device" if neither; no --host), DR-17 accepted risk (comma-decimal keypad), DR-19 accepted risk (live-region announcement). Architecture v2 -> v2.1 approved; requirements v2 approved. DR-20..DR-23 and NFR-12 30-second suite check carried to Stage 4 plan.
 - [4] G4 -> Approve as is (the optional "align architecture to v2.2 first" was not chosen). Plan-vs-architecture drift carried to Stage 5: implementer must follow impl-plan where it follows DR-20/requirements v2 (StaticServer split: LISTEN_HOST/startServer/DEFAULT_PORT in scripts/static-handler.mjs; .gitattributes; docs/manual-checklist.md; extra tests T-39/T-40/NFR-11 scan; NFR-2 browser spot check required per requirements v2) and report each as a deviation from architecture v2.1 §4/§10/§9. Seven planner defaults in plan §3 accepted.
 - [5-P0] G5(P0) -> Approve.
+- [5-P1] G5(P1) -> Approve.
 
 ## Assumptions accepted
 - Story source is user-story/user-story.txt (the only candidate).
