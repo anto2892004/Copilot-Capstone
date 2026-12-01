@@ -5,3 +5,8 @@
 | 2026-12-01 | 1 Requirements | 1 | PASS | - | Validated: sections 1-9, 17 FR with G/W/T, 13 NFR with targets, unique IDs, no TBD | - | SUCCEEDED |
 | 2026-12-01 | docs-sync (stage 1) | 1 | PASS | - | 0 unresolved; traceability.md created | - | SUCCEEDED || 2026-12-01 | 2 Architecture | 1 | PASS | - | Validated: 13 sections, 5 balanced Mermaid diagrams, all 30 requirements in section 12, >=2 options per choice | - | SUCCEEDED |
 | 2026-12-01 | docs-sync (stage 2) | 1 | PASS | - | 1 fix; 5 semantic items reported to human (result, not failure) | - | SUCCEEDED |
+| 2026-12-01 | 3 Design review R1 | 1 | PASS | - | 19 findings (0 Blocker, 1 High); structure validated | - | SUCCEEDED |
+| 2026-12-01 | 3 Architect revision | 1 | PASS | - | v2 applied DR-1..DR-19 | - | SUCCEEDED |
+| 2026-12-01 | 3 Design review R2 | 1 | PASS | - | Approve with conditions; DR-20..DR-23 added | - | SUCCEEDED |
+| 2026-12-01 | docs-sync (stage 3) x2 | 1 | PASS | - | traceability rebuilt; semantic items reported (result, not failure) | - | SUCCEEDED |
+| 2026-12-01 | 3 G3 revisions (requirements v2, architecture v2.1, design-review status) | 1 | PASS | - | Human-approved revision cycle; validated IDs, GWT, fences | - | SUCCEEDED |

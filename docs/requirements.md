@@ -1,6 +1,6 @@
 # Requirements — Calculate Total Bill
 
-Source: user-story/user-story.txt   Version: 1   Status: Approved
+Source: user-story/user-story.txt   Version: 2   Status: Approved
 
 ## 1. User Story
 
@@ -90,7 +90,7 @@ Source mapping: NFR-1 to NFR-6 correspond to source NFR 1 to 6 in the same order
 | ID | Category (security, performance, reliability, usability, maintainability, portability) | Requirement | Measurable target |
 |----|----|----|----|
 | NFR-1 (S-NFR 1) | Usability | The system shall present a simple interface limited to what the story needs. | The page contains exactly 2 input fields, 1 button, 1 total display area, and at most 2 validation message areas (one per input). Each input has a visible text label that is programmatically associated with it. Verified by a DOM check. |
-| NFR-2 (S-NFR 2) | Performance | The system shall show the result or the validation messages quickly after the click. | From the click event to the updated display: ≤ 100 ms for any input, including the largest valid values (`1000000.00` × `10000`) and a 1,000-digit input. Verified by an automated timing check. |
+| NFR-2 (S-NFR 2) | Performance | The system shall show the result or the validation messages quickly after the click. | From the click event to the updated display: ≤ 100 ms for any input, including the largest valid values (`1000000.00` × `10000`) and a 1,000-digit input. Automated part: a timing check in Node of the click-to-display logic path (validation, calculation, formatting and rendering of the result or messages); the median of 20 runs shall be ≤ 100 ms for any valid or invalid input (a median, not every single run). Manual part: browser paint time and perceived delay are not measured by the automated check and are confirmed by a manual spot check in a real browser. |
 | NFR-3 (S-NFR 3) | Usability | The system shall show clear validation messages in plain language. | Each message is exactly one of M-1 to M-6; each is ≤ 80 characters; each names the field (`price` or `quantity`) and states the rule; none contains a stack trace, code, or technical term. Each message is placed next to its input and is exposed to assistive technology as an alert or as the description of its input. Verified by test. |
 | NFR-4 (S-NFR 4) | Portability / Usability | The system shall be usable on desktop and mobile layouts. | At every viewport width from 320 px to 1920 px: no horizontal scrolling, no overlapping or clipped controls, text size ≥ 16 CSS px, and button height and width ≥ 44 CSS px. Verified at 320, 375, 768, 1280 and 1920 px widths. |
 | NFR-5 (S-NFR 5) | Usability | The system shall display the total in the readable format defined in FR-14. | 100% of displayed totals match the pattern `Total Amount: <digits with optional comma groups>.<2 digits>`, i.e. `^Total Amount: \d{1,3}(,\d{3})*\.\d{2}$`. Verified by test over at least 10 sample inputs. |
@@ -99,9 +99,9 @@ Source mapping: NFR-1 to NFR-6 correspond to source NFR 1 to 6 in the same order
 | NFR-8 (Derived) | Security | The system shall hold no secrets and send no data. | 0 secrets, tokens or credentials in the source, output, or logs. 0 network requests made by the page during any calculation (the story says no backend). Verified by code search and a network check. |
 | NFR-9 (Derived) | Security / Reliability | The system shall validate all input before use and shall not store it. | Every value is checked against R-1 to R-6 before any arithmetic. 0 values written to local storage, session storage, cookies, or any other storage. Verified by test. |
 | NFR-10 (Derived) | Reliability | The system shall give the same result for the same input. | For the same pair of inputs, 100 repeated calculations give 100 identical displays, in any order of valid and invalid attempts. Verified by test. |
-| NFR-11 (Derived) | Portability | The system shall run in current browsers without a build-time server or backend. | Works in the latest 2 stable major versions of Chrome, Edge, Firefox and Safari on desktop, and Chrome on Android and Safari on iOS. 0 server components are needed to use the page. Verified on at least one browser per engine (Chromium, Gecko, WebKit). |
+| NFR-11 (Derived) | Portability | The system shall run in current browsers without a build-time server or backend. | Works in the latest 2 stable major versions of Chrome, Edge, Firefox and Safari on desktop, and Chrome on Android and Safari on iOS. The delivered application is static files only (HTML, CSS and ES modules): 0 application servers, APIs, databases or build-time servers are needed to use the page. Any static file host serves it; running it locally needs a static file server, because browsers do not load ES modules from `file://`. Verified on at least one browser per engine (Chromium, Gecko, WebKit); the automated part is the static source scan and the local file-server tests, and the browser checks are manual (see A-17 for Chrome on Android and Safari on iOS). |
 | NFR-12 (Derived) | Maintainability / Testability | The system shall allow the validation and calculation rules to be tested without a browser or a network. | 100% of the P, N and B scenarios in section 3 for FR-5 to FR-9, FR-11 and FR-14 are automated tests run with `node --test` on Node.js ≥ 20, and the full suite runs in ≤ 30 seconds with no network. |
-| NFR-13 (Derived) | Usability | The system shall be fully operable using the keyboard. | A user can focus both inputs and the button with the Tab key and trigger a calculation with Enter or Space on the button, with 0 mouse actions. The focused control shows a visible focus indicator. Verified by test. |
+| NFR-13 (Derived) | Usability | The system shall be fully operable using the keyboard. | A user can focus both inputs and the button with the Tab key and trigger a calculation with Enter or Space on the button, with 0 mouse actions. The focused control shows a visible focus indicator. Automated part: static checks in Node that both inputs have labels, the calculate control is a native `<button>` with `type="button"`, no element has a positive `tabindex` or another keyboard trap, a `:focus-visible` style rule exists, and no `outline: none` or `outline: 0` removes the focus indicator. Manual part, in a real browser: Tab order (first input, second input, button), visibility of the focus ring, and activation with Enter and with Space. |
 
 Error-handling coverage: API failure, missing file, and empty repository do not apply because the story has no backend, no file input, and no repository (source §6 and §7). Invalid and empty input are covered by FR-5 to FR-8, FR-11 and NFR-6.
 
@@ -184,6 +184,8 @@ Owner to confirm all assumptions: Product Owner. Each was chosen because the sou
 | A-14 | Priorities: all source "must" items are `Must`. Source "should" NFRs are binding in this document because they are testable. | Section 3, section 4 |
 | A-15 | Pressing Enter inside an input field does not need to trigger a calculation. Only the button does (source FR 4). | FR-3, FR-4 |
 | A-16 | The application has no network, storage, or login. This follows source §7 item 5 and §6. | NFR-8, NFR-9 |
+| A-17 | Chrome on Android and Safari on iOS (and WebKit generally) are verified either on a static file host that the phone can reach, or by browser device emulation. If neither is done, the verification report states "not verified on a physical device". Accepted by the human at G3 (DR-7). | NFR-11 |
+| A-18 | Two known limitations are accepted as risks by the human at G3: (a) on comma-decimal locales the numeric keypad may show `,` and `19,99` is rejected with M-3, which does not say that `.` is the separator (DR-17); (b) screen readers may not announce the error or total message again when its text does not change, or may announce it inconsistently when it becomes visible (DR-19). Neither changes a calculated total. The message texts are not changed (see O-1). | FR-7, FR-11, NFR-3 |
 
 ## 7. Constraints
 
@@ -205,6 +207,7 @@ None of these block design. Each has a default recorded in section 6. Owner: Pro
 | O-4 | Confirm that a failed calculation clears the previous total (A-8). | Clear it | Approval of this document |
 | O-5 | Confirm the supported browsers and the width range (A-13). | Section NFR-4 and NFR-11 | Approval of this document |
 | O-6 | Confirm that prices with more than 2 decimal places are rejected (A-3). | Rejected with M-3 | Approval of this document |
+| O-7 | Mobile and WebKit verification approach (A-17) and the accepted known limitations (A-18). Accepted by the human at G3; recorded so the verification report and README disclose them. | Static host or device emulation; otherwise "not verified on a physical device" | Verification report |
 
 ## 9. Clarification Log
 
@@ -216,3 +219,14 @@ None of these block design. Each has a default recorded in section 6. Owner: Pro
 | 4 | Is `0` valid, and how are non-numeric text, whitespace, exponent notation and very large numbers handled? | Not Found — no human answer received; defaults A-5, A-6 used (`0` is invalid, as the story says "positive") | Not Found | 2026-12-01 |
 | 5 | Is the previous total cleared when a later calculation fails? | Not Found — no human answer received; default A-8 used | Not Found | 2026-12-01 |
 | 6 | Supported browsers and mobile breakpoint | Not Found — no human answer received; default A-13 used | Not Found | 2026-12-01 |
+| 7 | DR-1: NFR-11 says "0 server components are needed to use the page", but ES modules need a local static file server. Option A (reword; static files only, any static host, local static server) or option B (bundle to a classic script)? | Option A accepted. NFR-11 reworded in Version 2. Option B rejected. | Human at G3 | 2026-12-01 |
+| 8 | DR-2 / DR-22: Should NFR-2 and NFR-13 state which parts of their verification are automated and which are manual? | Yes. NFR-2 and NFR-13 reworded in Version 2 (NFR-2 target is the median of 20 runs ≤ 100 ms in Node; browser paint and Tab/focus behaviour are manual). | Human at G3 | 2026-12-01 |
+| 9 | DR-7: How are Chrome on Android and Safari on iOS verified when the local server binds only to `127.0.0.1`? | Accepted: a reachable static host or browser device emulation; the report says "not verified on a physical device" if neither is done. No `--host` flag. Recorded as A-17 and O-7. | Human at G3 | 2026-12-01 |
+| 10 | DR-17 and DR-19: Accept the comma-keypad limitation and the live-region announcement limitation as known risks? | Accepted as known limitations; recorded as A-18 and O-7. | Human at G3 | 2026-12-01 |
+
+### Revision History
+
+| Version | Date | Change | Trigger |
+|---------|------|--------|---------|
+| 1 | 2026-12-01 | First version, approved. | Requirements analysis of the user story |
+| 2 | 2026-12-01 | Wording only: NFR-11 (static files only; local static server), NFR-2 (automated vs manual verification, median of 20 runs), NFR-13 (automated static checks vs manual keyboard checks). Added A-17, A-18, O-7 and Clarification Log rows 7 to 10. No other requirement changed; no ID renumbered. | Design review DR-1, DR-2, DR-22 and human approval at G3 |
