@@ -1,5 +1,6 @@
 ---
 name: sdlc-orchestrator
+model: claude-sonnet-5
 description: Runs the full Agentic SDLC end to end — from an uploaded user story to a reviewed Pull Request — by delegating each stage to a specialist agent, keeping docs in sync, and pausing for human approval at every gate.
 tools: ['agent', 'read', 'edit', 'search', 'execute', 'todo']
 agents:
@@ -134,6 +135,8 @@ GitHub Copilot custom agents have no declarative retry or timeout property, so n
 ## Delegating to a subagent
 
 Give each subagent a self-contained brief: stage name, input file paths, output file path, the relevant requirement IDs, any human answers or change requests collected so far, and the reminder that it must return `OPEN QUESTIONS` instead of guessing. Subagents return a short report: files changed, summary, open questions, risks. Name the skills the subagent must apply (table below). Validate the output with the stage validation criteria before moving on; existence alone is not enough.
+
+Use the least costly available model capable of doing the work correctly. Agent `model` fields express preferences, not guaranteed runtime selections. Keep briefs concise but complete, and read only needed file ranges without omitting required context or evidence. Do not rerun succeeded units except when reopened under the stage execution loop. Where the active delegation tool supports a model override and its policy permits one, a cheaper suitable model may be requested for an individual call; never bypass required validation or approval gates. Model availability and cost depend on the Copilot environment and plan.
 
 | Subagent | Skills / instructions it must apply |
 |----------|-------------------------------------|

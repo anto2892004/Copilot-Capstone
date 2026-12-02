@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Changed
+
+- Added model preferences and a token-conscious delegation policy for the SDLC agents.
+
 ### Added
 
 - A single-page bill calculator (`index.html`, `styles.css`): enter an item price and an item quantity, press **Calculate Total**, and see `Total Amount: 300.00`; invalid or empty input shows the matching message next to the field and removes any earlier total.

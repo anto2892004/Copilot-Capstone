@@ -1,5 +1,6 @@
 ---
 name: requirements-analyst
+model: claude-sonnet-5
 description: Stage 1 — turns a user story into functional and non-functional requirements, asks clarifying questions, and writes docs/requirements.md.
 tools: ['read', 'edit', 'search']
 ---
