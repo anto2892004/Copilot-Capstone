@@ -1,5 +1,6 @@
 ---
 name: pr-creator
+model: claude-haiku-4.5
 description: Stage 8 — drafts the PR description (all five required sections), changelog entry and reviewer checklist, then creates the Pull Request only after explicit human approval.
 tools: ['read', 'edit', 'search', 'execute']
 ---

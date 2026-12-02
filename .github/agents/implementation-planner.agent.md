@@ -1,5 +1,6 @@
 ---
 name: implementation-planner
+model: claude-sonnet-5
 description: Stage 4 — breaks the approved architecture into a prioritised, dependency-ordered task list in docs/impl-plan.md, flagging blocked tasks.
 tools: ['read', 'edit', 'search']
 ---

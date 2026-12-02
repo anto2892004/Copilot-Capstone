@@ -1,5 +1,6 @@
 ---
 name: verifier
+model: claude-sonnet-5
 description: Stage 7 — generates and runs the verification suite (unit + integration tests) and checks the final output document's content quality; writes docs/verification-report.md.
 tools: ['read', 'edit', 'search', 'execute']
 ---

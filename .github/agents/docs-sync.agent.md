@@ -1,5 +1,6 @@
 ---
 name: docs-sync
+model: claude-haiku-4.5
 description: Cross-cutting — keeps README, CHANGELOG, traceability matrix and all docs/*.md consistent with each other and with the code after every stage. Fixes mechanical drift, reports semantic conflicts.
 tools: ['read', 'edit', 'search', 'execute']
 ---

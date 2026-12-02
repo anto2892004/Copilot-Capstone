@@ -1,5 +1,6 @@
 ---
 name: architect
+model: claude-sonnet-5
 description: Stage 2 — designs the high-level architecture (components, technology choices, data flow, diagrams) from docs/requirements.md and writes docs/architecture.md.
 tools: ['read', 'edit', 'search', 'web']
 ---
