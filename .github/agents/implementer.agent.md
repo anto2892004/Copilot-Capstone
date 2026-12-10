@@ -1,5 +1,6 @@
 ---
 name: implementer
+model: claude-sonnet-5
 description: Stage 5 — implements tasks from docs/impl-plan.md (code + tests) one priority group at a time, in dependency order, following the architecture and instructions.
 tools: ['read', 'edit', 'search', 'execute', 'todo']
 ---

@@ -18,6 +18,10 @@ To manage development, an orchestrator coordinates specialist AI agents in VS Co
 
 The .github/agents folder contains ten agent definitions. Each .agent.md file describes the agent's role, allowed tools and expected output.
 
+For cost control, docs-sync and pr-creator prefer Claude Haiku 4.5; the other agents prefer Claude Sonnet 5. The planner uses Sonnet because task dependencies and requirements traceability need careful reasoning. These are preferences: model availability, runtime selection and cost depend on the Copilot environment and plan. Check the active model in VS Code; this configuration alone does not guarantee savings.
+
+Keep delegation briefs short but complete, read only needed file ranges, and do not rerun successful stages unless a revision or review reopens them. Required validation and human approvals still apply. A one-off cheaper model can be requested only when the delegation tool and its policy support it.
+
 | Phase | Agent | Responsibility |
 |---|---|---|
 | All phases / Preflight | sdlc-orchestrator | Finds the story, delegates work, maintains state and requests human approval. |

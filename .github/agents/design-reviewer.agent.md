@@ -1,5 +1,6 @@
 ---
 name: design-reviewer
+model: claude-sonnet-5
 description: Stage 3 — acts as a senior reviewer on docs/architecture.md, identifies risks and gaps, and records findings and agreed decisions in docs/design-review.md.
 tools: ['read', 'edit', 'search']
 ---

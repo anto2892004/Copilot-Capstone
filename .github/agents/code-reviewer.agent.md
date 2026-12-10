@@ -1,5 +1,6 @@
 ---
 name: code-reviewer
+model: claude-sonnet-5
 description: Stage 6 — performs a structured peer code review of the implementation (15-area checklist: correctness, requirements, naming, SOLID, DRY/KISS, patterns, readability, duplication, errors, validation, security, performance, regression, tests, dependencies) and writes docs/code-review.md.
 tools: ['read', 'edit', 'search', 'execute']
 ---
